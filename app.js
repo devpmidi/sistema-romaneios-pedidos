@@ -1,5 +1,5 @@
 /* Configure API_URL with the deployed Apps Script web app URL. */
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwkorsF-Pfg4iqmxxr8vfURv1QBvYtiuE7mBBEbeyct-vZVejUQJIIR_ozr0MN9llp7/exec';
 const $ = (id) => document.getElementById(id);
 const fileInput=$('fileInput'),drop=$('dropZone'),body=$('items');let parsed=[];
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
