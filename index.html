@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QVestido | Romaneios</title><link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body><main class="shell">
+  <header><div class="brand">QV<span>·</span></div><div><p class="eyebrow">COMPRAS E ESTOQUE</p><h1>Romaneios</h1></div><span class="connection" id="connection">Modo local</span></header>
+  <section class="intro"><div><p class="eyebrow">CENTRAL DE RECEBIMENTOS</p><h2>Importe, confira e acompanhe cada peça.</h2><p>Envie um PDF ou imagem. O sistema extrai os dados e deixa tudo pronto para sua conferência antes de salvar.</p></div><div class="counter"><b id="docCount">0</b><span>documentos nesta sessão</span></div></section>
+  <section class="upload" id="dropZone"><input id="fileInput" type="file" accept="application/pdf,image/*" multiple hidden><div class="upload-icon">↑</div><h3>Solte seus romaneios aqui</h3><p>PDF, JPG, PNG ou WEBP</p><button class="primary" id="chooseFiles">Selecionar arquivos</button><small>Os arquivos são processados no navegador.</small></section>
+  <div id="message" role="status" aria-live="polite"></div>
+  <section id="review" class="review hidden"><div class="section-head"><div><p class="eyebrow">REVISÃO</p><h2>Confira antes de salvar</h2></div><button class="text-button" id="clearReview">Limpar</button></div><div class="meta-grid">
+    <label>Marca<input id="brand" placeholder="Ex.: Luzia Fazzolli"></label><label>Data de emissão<input id="date" type="date"></label><label>Nº romaneio / pedido<input id="number" placeholder="Número do documento"></label><label>Origem / loja<select id="origin"><option>A confirmar</option><option>Cianorte/PR</option><option>São Paulo/SP</option><option>Cianorte + São Paulo</option><option>Paraná Park</option><option>Loja Paraná / Maringá</option><option>Outra</option></select></label>
+  </div><label class="wide">Observação<textarea id="notes" rows="2" placeholder="Anote detalhes importantes"></textarea></label><div class="table-wrap"><table><thead><tr><th>Código</th><th>Produto</th><th>Cor</th><th>Tam.</th><th>Qtd.</th><th>Unitário</th><th>Total</th><th></th></tr></thead><tbody id="items"></tbody></table></div><div class="review-actions"><button id="addRow" class="secondary">+ Adicionar peça</button><div class="totals"><span id="qtyTotal">0 peças</span><strong id="valueTotal">R$ 0,00</strong></div><button id="save" class="primary">Salvar romaneio</button></div></section>
+  <section class="history"><div class="section-head"><div><p class="eyebrow">REGISTROS</p><h2>Romaneios salvos</h2></div><button class="secondary" id="refresh">Atualizar</button></div><div class="table-wrap"><table><thead><tr><th>Emissão</th><th>Marca</th><th>Documento</th><th>Peças</th><th>Total</th><th>Origem</th></tr></thead><tbody id="savedRows"><tr><td colspan="6" class="empty">Configure a conexão ou salve no modo local.</td></tr></tbody></table></div></section>
+  <footer>QVESTIDO <span>·</span> CONTROLE INTERNO</footer>
+</main></body></html>
